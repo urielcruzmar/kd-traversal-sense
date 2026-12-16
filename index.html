@@ -1,0 +1,401 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KD Traversal Sense - Manual</title><meta name="description" content="What is in front of your character, measured: ledges, walls, overhangs, drops and gaps."><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTEwIDEwIGgxNy41IHY4MCBoLTE3LjUgWiBNMzUgNDYuMjUwIEw3MS45MDcgMTYuNTMyIEE0MCA0MCAwIDAgMCA1MCAxMCBMMzUgMTAgWiBNMzUgNTMuNzUwIEw3MS45MDcgODMuNDY4IEE0MCA0MCAwIDAgMSA1MCA5MCBMMzUgOTAgWiBNNDIuMzAxIDUwIEw3Ny44OTkgMjEuMzM2IEE0MCA0MCAwIDAgMSA3Ny44OTkgNzguNjY0IFoiIGZpbGw9IiMxNDE3MUMiLz48L3N2Zz4="><style>*{box-sizing:border-box}html{font:17px/1.62 system-ui,"Segoe UI",sans-serif;color:#14171C;background:#fff;scroll-behavior:smooth;scroll-padding-top:16px}body{margin:0}
+:root{--acc:#26B2D6;--ink:#14171C;--grey:#5C6470;--line:#D9DDE3;--soft:#F4F5F7;--head:Bahnschrift,"DIN Alternate","Roboto Condensed","Arial Narrow",sans-serif}
+header{background:var(--ink);color:#fff}header .in{max-width:1240px;margin:auto;padding:40px 24px;display:flex;flex-wrap:wrap;gap:28px;align-items:center}header .plate{display:flex}header .k{background:var(--acc);padding:12px}header .k img{width:92px;display:block}header .t{background:#fff;color:var(--ink);font:700 37px/1 var(--head);padding:0 26px 0 20px;display:flex;flex-direction:column;justify-content:center}
+header p{flex:1 1 300px;font-size:19px;margin:0}header .dl{display:flex;gap:10px;flex-wrap:wrap}header .dl a{background:var(--acc);color:var(--ink);font:600 16px var(--head);padding:10px 16px;text-decoration:none}header .dl a+a{background:none;color:#fff;border:1px solid #5C6470}
+.wrap{max-width:1240px;margin:auto;padding:0 24px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px}nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:28px 0;font-size:15px}nav a{display:block;color:var(--grey);text-decoration:none;padding:3px 0 3px 12px;border-left:3px solid var(--line)}nav a.c{color:var(--ink);font-weight:600;margin-top:8px}nav a:hover,nav a:focus-visible{border-color:var(--acc);color:var(--ink)}main{padding:8px 0 80px;max-width:860px}
+h1{display:flex;background:var(--ink);color:#fff;font:700 27px/1.15 var(--head);margin:52px 0 20px}h1 b{background:var(--acc);color:var(--ink);min-width:58px;display:flex;align-items:center;justify-content:center}h1 span{padding:14px 20px}h2{font:700 22px/1.25 var(--head);margin:34px 0 10px;padding-left:12px;border-left:6px solid var(--acc)}.move h2{border:0;padding:0;display:flex;align-items:center;gap:12px;font-size:28px}.move h2 img{width:42px;background:var(--acc);padding:5px}.move{margin-top:52px}.tag{margin:0 0 10px}
+a{color:#7A4B00}code{font:.88em Consolas,ui-monospace,monospace;background:#EEF0F3;padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}pre{background:var(--ink);color:#E8EAEE;padding:16px 18px;border-left:6px solid var(--acc);overflow:auto;font:14px/1.55 Consolas,ui-monospace,monospace}pre code{background:none;padding:0;font:inherit}.codehilite .c1,.codehilite .cm{color:#9AA3B0}.codehilite .cp,.codehilite .cpf,.codehilite .k,.codehilite .kt{color:var(--acc)}.codehilite .s{color:#A8E0B0}
+table{border-collapse:collapse;width:100%;margin:14px 0 24px;font-size:15.5px;line-height:1.5}th{background:var(--ink);color:#fff;text-align:left;font:600 15px var(--head);padding:8px 10px}td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}tbody tr:nth-child(even) td{background:var(--soft)}td code{background:none;padding:0;font-weight:600}.set .n{width:30%}.set .d{width:15%}.tw{overflow-x:auto}
+figure{margin:18px 0 24px}figure img{width:100%;display:block;height:auto}figure.small img{max-width:420px}figcaption{color:var(--grey);font-size:15px;padding-top:6px}.call{display:flex;border:1px solid var(--line);background:var(--soft);margin:16px 0 22px}.call .lab{flex:0 0 130px;background:var(--acc);font:700 15.5px/1.3 var(--head);padding:12px}.call.warn .lab{background:var(--ink);color:#fff}.call>div{padding:4px 18px}
+.flow{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px}.flow span{flex:1 1 130px;border:1px solid var(--ink);border-top:6px solid var(--acc);padding:10px;text-align:center;font:600 15.5px/1.35 var(--head)}.flow em{font-style:normal}.flow i{display:none}.flow code{background:none;padding:0;font:inherit}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:18px 0}.grid a{border:1px solid var(--line);color:var(--ink);text-decoration:none}.grid img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;object-position:50% 100%}.grid b{display:block;font:600 16.5px var(--head);padding:8px 12px;border-top:5px solid var(--acc)}
+dl{margin:0 0 20px;border:1px solid var(--line)}dl div{display:flex;border-top:1px solid var(--line)}dl div:first-child{border:0}dt{flex:0 0 140px;background:var(--ink);color:#fff;font:600 15px var(--head);padding:8px 12px}dd{margin:0;padding:7px 14px}.move figure{margin-bottom:0}.break{display:none}footer{border-top:1px solid var(--line);color:var(--grey);font-size:15px;padding:24px;text-align:center}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}nav{position:static;max-height:none;padding:20px 0 0}nav a.s{display:none}header .t{font-size:28px}header .k img{width:70px}dt{flex-basis:104px}.call{flex-direction:column}.call .lab{flex:none}h1{font-size:23px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style></head><body><header><div class="in"><div class="plate"><div class="k"><img alt="KD" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTEwIDEwIGgxNy41IHYxMiBoLTE3LjUgWiBNMTAgMjcgaDE3LjUgdjEyIGgtMTcuNSBaIE0xMCA0NCBoMTcuNSB2MTIgaC0xNy41IFogTTEwIDYxIGgxNy41IHYxMiBoLTE3LjUgWiBNMTAgNzggaDE3LjUgdjEyIGgtMTcuNSBaIE0zNSA0Ni4yNTAgTDcxLjkwNyAxNi41MzIgQTQwIDQwIDAgMCAwIDUwIDEwIEwzNSAxMCBaIE0zNSA1My43NTAgTDcxLjkwNyA4My40NjggQTQwIDQwIDAgMCAxIDUwIDkwIEwzNSA5MCBaIE00Mi4zMDEgNTAgTDc3Ljg5OSAyMS4zMzYgQTQwIDQwIDAgMCAxIDc3Ljg5OSA3OC42NjQgWiIgZmlsbD0iIzE0MTcxQyIvPjwvc3ZnPg=="></div><div class="t"><span>TRAVERSAL</span><span>SENSE</span></div></div><p>What is in front of your character, measured: ledges, walls, overhangs, drops and gaps.</p><div class="dl"><a href="KDTraversalSense_Documentation.pdf">Manual in PDF</a><a href="https://github.com/urielcruzmar/kd-traversal-sense/issues">Support</a></div></div></header><div class="wrap"><nav aria-label="Contents"><a class="c" href="#c1">Overview</a><a class="s" href="#swhat-you-need1">What you need</a><a class="c" href="#c2">Installation</a><a class="c" href="#c3">First scan in five minutes</a><a class="s" href="#sblueprint3">Blueprint</a><a class="s" href="#sc-3">C++</a><a class="c" href="#c4">Reading a scan</a><a class="s" href="#m-ledge-depth-and-landing">Ledge, depth and landing</a><a class="s" href="#m-low-overhang">Low overhang</a><a class="s" href="#m-wall-beside">Wall beside</a><a class="s" href="#m-face-in-front">Face in front</a><a class="s" href="#m-drop-ahead">Drop ahead</a><a class="s" href="#m-gap">Gap</a><a class="s" href="#m-hang-and-shimmy">Hang and shimmy</a><a class="s" href="#m-ground-below">Ground below</a><a class="c" href="#c5">Which call for which move</a><a class="s" href="#swith-motion-warping5">With Motion Warping</a><a class="c" href="#c6">Seeing what a scan found</a><a class="c" href="#c7">The component</a><a class="c" href="#c8">Performance</a><a class="c" href="#c9">Limits</a><a class="c" href="#c10">All the settings</a><a class="c" href="#c11">Support</a></nav><main><h1 id="c1"><b>1</b><span>Overview</span></h1>
+<p>KD Traversal Sense measures what is around a character. One call tells you about the ledge in front, the overhang to slide under, the wall beside or ahead, the drop and the gap. It has no movement and no animation code: the numbers are yours to use with your own montages, Motion Matching, GAS or Blueprint.</p>
+<div class="flow"><span><em><strong>Pawn + settings</strong></em></span><i></i><span><em><code>Scan</code></em></span><i></i><span><em><strong>Result</strong>: points, normals, heights, distances</em></span><i></i><span><em><strong>Your movement</strong></em></span></div>
+
+<figure><img loading="lazy" alt="What it finds." src="img/18_contents.jpg"><figcaption>What it finds.</figcaption></figure>
+<h2 id="swhat-you-need1">What you need</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unreal Engine</td>
+<td>5.7 or 5.8, Windows 64-bit</td>
+</tr>
+<tr>
+<td>Dependencies</td>
+<td>None: Core, CoreUObject and Engine only</td>
+</tr>
+<tr>
+<td>Pawn</td>
+<td>An <code>ACharacter</code>, a pawn with a capsule root, or any pawn with simple collision</td>
+</tr>
+</tbody>
+</table></div>
+<div class="call note"><b class="lab">Versions</b><div><p>2.1 only adds to 2.0. Coming from 1.x, see <em>Migrating from 1.x</em> in <code>CHANGELOG.md</code>. Use 2.1.2 if your capsule is wider than 39 cm (the Third Person template's is 42): earlier versions find no ledge for it.</p></div></div>
+<h1 id="c2"><b>2</b><span>Installation</span></h1>
+<ol>
+<li>Copy <code>KDTraversalSense</code> into <code>YourProject/Plugins/</code>, or install it from Fab.</li>
+<li>Right-click your <code>.uproject</code> and choose <strong>Generate Visual Studio project files</strong>.</li>
+<li>Build the project and open it.</li>
+<li>In <strong>Edit &gt; Plugins</strong>, check that <em>KD: Traversal Sense</em> is enabled.</li>
+</ol>
+<p>For C++:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// .Build.cs</span>
+<span class="n">PrivateDependencyModuleNames</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="s">"KDTraversalSense"</span><span class="p">);</span>
+
+<span class="c1">// your .cpp</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"KDTraversalSensePlugin.h"</span>
+</code></pre></div>
+
+<h1 id="c3" class="keep"><b>3</b><span>First scan in five minutes</span></h1>
+<h2 id="sblueprint3">Blueprint</h2>
+<ol>
+<li>Open your character Blueprint. <strong>Add Component</strong>: <em>KD Traversal Sense</em>.</li>
+<li>Keep the default <strong>Scan Config</strong>, or set <strong>Scan Profile</strong> to <code>DA_ScanProfile_Default</code> or <code>DA_ScanProfile_Parkour</code> (walls, drops and gaps on).</li>
+<li>On your traversal input, call <strong>Scan Now</strong>.</li>
+<li>Get the <strong>Last Scan Result</strong> and break it.</li>
+</ol>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>To decide on</th>
+<th>Look at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A vault or a mantle</td>
+<td><code>FrontLedge.bFound</code>, then <code>ObstacleHeight</code> and <code>ObstacleDepth</code></td>
+</tr>
+<tr>
+<td>A slide</td>
+<td><code>ObstacleType</code> equals <em>Slide</em></td>
+</tr>
+<tr>
+<td>A wall-run</td>
+<td><code>Wall.Side</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sc-3">C++</h2>
+<div class="codehilite"><pre><span></span><code><span class="n">FKDTSScanConfig</span><span class="w"> </span><span class="n">Config</span><span class="p">;</span><span class="w">      </span><span class="c1">// or a UKDTSScanProfile's Config</span>
+<span class="n">FKDTSDebugSettings</span><span class="w"> </span><span class="n">Debug</span><span class="p">;</span><span class="w">    </span><span class="c1">// DrawDebug = None in a game</span>
+
+<span class="n">FKDTSScanResult</span><span class="w"> </span><span class="n">Result</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">UKDTraversalSense</span><span class="o">::</span><span class="n">Scan</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">MyPawn</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p">,</span><span class="w"> </span><span class="n">Debug</span><span class="p">,</span><span class="w"> </span><span class="n">Result</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Result</span><span class="p">.</span><span class="n">FrontLedge</span><span class="p">.</span><span class="n">bFound</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Result.FrontLedge.Location / Normal  -&gt; warp target</span>
+<span class="w">        </span><span class="c1">// Result.ObstacleHeight, ObstacleDepth -&gt; pick an animation</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Result</span><span class="p">.</span><span class="n">ObstacleType</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">EKDTSObstacleType</span><span class="o">::</span><span class="n">Slide</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Result.Slide.ObstacleLength          -&gt; how long to slide</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h1 id="c4"><b>4</b><span>Reading a scan</span></h1>
+<p>Every normal is horizontal, so it goes straight into a Motion Warping target. Every ledge, landing, wall, face and gap carries its <code>HitComponent</code>, so you can follow a moving platform.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Obstacle type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>None</td>
+<td>Nothing to act on ahead</td>
+</tr>
+<tr>
+<td>Reachable</td>
+<td>A ledge with room to stand on top</td>
+</tr>
+<tr>
+<td>Gap</td>
+<td>A ledge with room on top only for a crouched character</td>
+</tr>
+<tr>
+<td>Slide</td>
+<td>A low overhang the character can slide under</td>
+</tr>
+<tr>
+<td>Unreachable</td>
+<td>Something the character cannot step onto. Read <code>Face</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="grid"><a href="#m-ledge-depth-and-landing"><img loading="lazy" alt="" src="img/01_Ledge_s.jpg"><b>Ledge, depth and landing</b></a><a href="#m-low-overhang"><img loading="lazy" alt="" src="img/04_Slide_s.jpg"><b>Low overhang</b></a><a href="#m-wall-beside"><img loading="lazy" alt="" src="img/05_Wall_s.jpg"><b>Wall beside</b></a><a href="#m-face-in-front"><img loading="lazy" alt="" src="img/06_Face_s.jpg"><b>Face in front</b></a><a href="#m-drop-ahead"><img loading="lazy" alt="" src="img/08_Drop_s.jpg"><b>Drop ahead</b></a><a href="#m-gap"><img loading="lazy" alt="" src="img/11_GapUp_s.jpg"><b>Gap</b></a><a href="#m-hang-and-shimmy"><img loading="lazy" alt="" src="img/13_Extent_s.jpg"><b>Hang and shimmy</b></a><a href="#m-ground-below"><img loading="lazy" alt="" src="img/15_Slope_s.jpg"><b>Ground below</b></a></div>
+
+<section class="move"><h2 id="m-ledge-depth-and-landing"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTEwIDEwIGgxNy41IHY4MCBoLTE3LjUgWiBNMzUgNDYuMjUwIEw3MS45MDcgMTYuNTMyIEE0MCA0MCAwIDAgMCA1MCAxMCBMMzUgMTAgWiBNMzUgNTMuNzUwIEw3MS45MDcgODMuNDY4IEE0MCA0MCAwIDAgMSA1MCA5MCBMMzUgOTAgWiBNNDIuMzAxIDUwIEw3Ny44OTkgMjEuMzM2IEE0MCA0MCAwIDAgMSA3Ny44OTkgNzguNjY0IFoiIGZpbGw9IiMxNDE3MUMiLz48L3N2Zz4=">Ledge, depth and landing</h2><p class="tag"><code>FrontLedge, BackLedge, Landing</code></p><figure class="tight"><img loading="lazy" alt="" src="img/01_Ledge.jpg"></figure><dl><div><dt>Use it for</dt><dd>Vaults and mantles</dd></div><div><dt>Cost</dt><dd>About 30 traces for a vault, 50 for a tall mantle</dd></div></dl></section>
+<p><code>FrontLedge</code> is on the real top surface, at the face. <code>ObstacleHeight</code> is measured from the feet. <code>ObstacleDepth</code> is the true depth at any approach angle. <code>Landing.Drop</code> is how far down the floor beyond is.</p>
+<figure><img loading="lazy" alt="Deeper than BackSearchDistance: it says so (bBackLedgeBeyondRange) instead of giving a false back edge." src="img/03_Deep.jpg"><figcaption>Deeper than BackSearchDistance: it says so (bBackLedgeBeyondRange) instead of giving a false back edge.</figcaption></figure>
+
+<section class="move"><h2 id="m-low-overhang"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTEwIDEwIGgxNy41IHY4MCBoLTE3LjUgWiBNMzUgNDYuMjUwIEw3MS45MDcgMTYuNTMyIEE0MCA0MCAwIDAgMCA1MCAxMCBMMzUgMTAgWiBNMzUgNTMuNzUwIEw3MS45MDcgODMuNDY4IEE0MCA0MCAwIDAgMSA1MCA5MCBMMzUgOTAgWiBNNDIuMzAxIDUwIEw3Ny44OTkgMjEuMzM2IEE0MCA0MCAwIDAgMSA3Ny44OTkgNzguNjY0IFoiIGZpbGw9IiMxNDE3MUMiLz48L3N2Zz4=">Low overhang</h2><p class="tag"><code>Slide</code></p><figure class="tight"><img loading="lazy" alt="" src="img/04_Slide.jpg"></figure><dl><div><dt>Use it for</dt><dd>Slides</dd></div><div><dt>Set first</dt><dd><code>SlideClearanceHeight</code> to the height of your slide pose</dd></div></dl></section>
+
+<div class="tw"><table class="set"><thead><tr><th class="n">Field</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>Approach<wbr>Distance</code></td><td>From the pawn to where the overhang starts (cm), ± <code>SlideDepthSearchStep</code>.</td></tr><tr><td class="n"><code>Clear<wbr>Distance</code></td><td>How far the pawn&#x27;s centre must travel to be clear of the overhang (cm): approach + overhang + capsule diameter.</td></tr><tr><td class="n"><code>Obstacle<wbr>Length</code></td><td>The overhang&#x27;s own length (cm), ± <code>SlideDepthSearchStep</code>.</td></tr></tbody></table></div>
+
+<section class="move"><h2 id="m-wall-beside"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTEwIDEwIGgxNy41IHY4MCBoLTE3LjUgWiBNMzUgNDYuMjUwIEw3MS45MDcgMTYuNTMyIEE0MCA0MCAwIDAgMCA1MCAxMCBMMzUgMTAgWiBNMzUgNTMuNzUwIEw3MS45MDcgODMuNDY4IEE0MCA0MCAwIDAgMSA1MCA5MCBMMzUgOTAgWiBNNDIuMzAxIDUwIEw3Ny44OTkgMjEuMzM2IEE0MCA0MCAwIDAgMSA3Ny44OTkgNzguNjY0IFoiIGZpbGw9IiMxNDE3MUMiLz48L3N2Zz4=">Wall beside</h2><p class="tag"><code>Wall</code></p><figure class="tight"><img loading="lazy" alt="" src="img/05_Wall.jpg"></figure><dl><div><dt>Use it for</dt><dd>Wall-runs</dd></div><div><dt>Cost</dt><dd>About 45 traces when there is a wall. Switch it off with <code>bMeasureWall</code></dd></div></dl></section>
+
+<div class="tw"><table class="set"><thead><tr><th class="n">Field</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>Side</code></td><td>Left or Right of the scan direction; None if there is no wall or it was rejected.</td></tr><tr><td class="n"><code>Distance</code></td><td>From the pawn&#x27;s axis to the face (cm).</td></tr><tr><td class="n"><code>Height</code></td><td>Top of the wall above the feet (cm, ~2 cm accuracy); assumes the wall is solid from hip height up.</td></tr><tr><td class="n"><code>Length<wbr>Ahead</code></td><td>How far the wall continues ahead along the scan direction (cm, to within <code>WallLengthStep</code>).</td></tr><tr><td class="n"><code>b<wbr>Rejected</code></td><td>A wall was found but is lower than <code>MinWallRunHeight</code> or shorter than <code>MinWallRunLength</code>.</td></tr><tr><td class="n"><code>Surface<wbr>Location</code></td><td>Point on the face straight out from the pawn&#x27;s axis, at hip height.</td></tr><tr><td class="n"><code>Surface<wbr>Normal</code></td><td>Horizontal unit normal of the face, pointing at the pawn.</td></tr></tbody></table></div>
+
+<section class="move"><h2 id="m-face-in-front"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTEwIDEwIGgxNy41IHY4MCBoLTE3LjUgWiBNMzUgNDYuMjUwIEw3MS45MDcgMTYuNTMyIEE0MCA0MCAwIDAgMCA1MCAxMCBMMzUgMTAgWiBNMzUgNTMuNzUwIEw3MS45MDcgODMuNDY4IEE0MCA0MCAwIDAgMSA1MCA5MCBMMzUgOTAgWiBNNDIuMzAxIDUwIEw3Ny44OTkgMjEuMzM2IEE0MCA0MCAwIDAgMSA3Ny44OTkgNzguNjY0IFoiIGZpbGw9IiMxNDE3MUMiLz48L3N2Zz4=">Face in front</h2><p class="tag"><code>Face</code></p><figure class="tight"><img loading="lazy" alt="" src="img/06_Face.jpg"></figure><dl><div><dt>Use it for</dt><dd>Wall jumps, tic-tacs and climb-ups</dd></div><div><dt>Filled when</dt><dd>The obstacle is Unreachable and <code>bMeasureFrontFace</code> is on</dd></div></dl></section>
+
+<div class="tw"><table class="set"><thead><tr><th class="n">Field</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>b<wbr>Found</code></td><td>Something was found.</td></tr><tr><td class="n"><code>Location</code></td><td>Point on the face at the pawn&#x27;s chest height.</td></tr><tr><td class="n"><code>Normal</code></td><td>Horizontal unit normal of the face, pointing out of it (at the pawn). A valid Motion Warping rotation once negated.</td></tr><tr><td class="n"><code>Distance</code></td><td>From the pawn&#x27;s axis to the face, along the scan direction (cm).</td></tr><tr><td class="n"><code>Approach<wbr>Angle</code></td><td>Angle between the scan direction and the face&#x27;s inward direction: 0 = head-on, 90 = grazing (degrees).</td></tr><tr><td class="n"><code>Height</code></td><td>Top of the face above the feet (cm, ~2 cm accuracy).</td></tr><tr><td class="n"><code>b<wbr>Height<wbr>Capped</code></td><td>The face is taller than <code>FaceMeasureMaxHeight</code>: Height is the cap and there is no top ledge.</td></tr><tr><td class="n"><code>Top<wbr>Ledge</code></td><td>The edge on top of the face, when the pawn fits on it: the target of a climb-up.</td></tr><tr><td class="n"><code>Hit<wbr>Component</code></td><td>The component it belongs to: follow it when it moves.</td></tr></tbody></table></div>
+
+<section class="move"><h2 id="m-drop-ahead"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTEwIDEwIGgxNy41IHY4MCBoLTE3LjUgWiBNMzUgNDYuMjUwIEw3MS45MDcgMTYuNTMyIEE0MCA0MCAwIDAgMCA1MCAxMCBMMzUgMTAgWiBNMzUgNTMuNzUwIEw3MS45MDcgODMuNDY4IEE0MCA0MCAwIDAgMSA1MCA5MCBMMzUgOTAgWiBNNDIuMzAxIDUwIEw3Ny44OTkgMjEuMzM2IEE0MCA0MCAwIDAgMSA3Ny44OTkgNzguNjY0IFoiIGZpbGw9IiMxNDE3MUMiLz48L3N2Zz4=">Drop ahead</h2><p class="tag"><code>Drop</code></p><figure class="tight"><img loading="lazy" alt="" src="img/08_Drop.jpg"></figure><dl><div><dt>Use it for</dt><dd>Drop-downs and climb-downs</dd></div><div><dt>Needs</dt><dd><code>bMeasureDropEdge</code>, or call <code>FindDropEdge</code></dd></div></dl></section>
+
+<div class="tw"><table class="set"><thead><tr><th class="n">Field</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>b<wbr>Found</code></td><td>Something was found.</td></tr><tr><td class="n"><code>Edge</code></td><td>The lip: a point on the top surface at the edge. Its normal is the face below the lip, pointing out of the solid (toward the drop).</td></tr><tr><td class="n"><code>Distance</code></td><td>From the pawn&#x27;s axis to the lip, along the scan direction (cm).</td></tr><tr><td class="n"><code>Drop</code></td><td>Lip height minus the floor below (cm, positive). The search depth when bBottomless.</td></tr><tr><td class="n"><code>Floor</code></td><td>The floor below the lip. Not found when bBottomless.</td></tr><tr><td class="n"><code>b<wbr>Bottomless</code></td><td>No floor within <code>MaxDropSearchHeight</code>.</td></tr><tr><td class="n"><code>b<wbr>Sheer<wbr>Face</code></td><td>A near-vertical face runs down from the lip: there is something to hang from or climb down. False for an undercut or a thin sheet.</td></tr></tbody></table></div>
+
+<section class="move"><h2 id="m-gap"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTEwIDEwIGgxNy41IHY4MCBoLTE3LjUgWiBNMzUgNDYuMjUwIEw3MS45MDcgMTYuNTMyIEE0MCA0MCAwIDAgMCA1MCAxMCBMMzUgMTAgWiBNMzUgNTMuNzUwIEw3MS45MDcgODMuNDY4IEE0MCA0MCAwIDAgMSA1MCA5MCBMMzUgOTAgWiBNNDIuMzAxIDUwIEw3Ny44OTkgMjEuMzM2IEE0MCA0MCAwIDAgMSA3Ny44OTkgNzguNjY0IFoiIGZpbGw9IiMxNDE3MUMiLz48L3N2Zz4=">Gap</h2><p class="tag"><code>Gap</code></p><figure class="tight"><img loading="lazy" alt="" src="img/11_GapUp.jpg"></figure><dl><div><dt>Use it for</dt><dd>Gap and precision jumps</dd></div><div><dt>Needs</dt><dd><code>bMeasureDropEdge</code> and <code>bMeasureGap</code>, or call <code>FindGap</code></dd></div></dl></section>
+
+<div class="tw"><table class="set"><thead><tr><th class="n">Field</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>b<wbr>Found</code></td><td>Something was found.</td></tr><tr><td class="n"><code>Landing<wbr>Location</code></td><td>The near edge of the far ground: a point on its top surface.</td></tr><tr><td class="n"><code>Width</code></td><td>Horizontal distance from the take-off edge to the far ground (cm, ~2 cm accuracy).</td></tr><tr><td class="n"><code>Rise</code></td><td>Far ground height minus take-off edge height (cm): positive = the far side is higher.</td></tr><tr><td class="n"><code>Hit<wbr>Component</code></td><td>The component it belongs to: follow it when it moves.</td></tr></tbody></table></div>
+<p>There is a gap when there is no ground to stand on, within <code>MaxGapDrop</code> below and <code>MaxGapRise</code> above the edge, before the far ground. A shallower pit is a drop.</p>
+<section class="move"><h2 id="m-hang-and-shimmy"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTEwIDEwIGgxNy41IHY4MCBoLTE3LjUgWiBNMzUgNDYuMjUwIEw3MS45MDcgMTYuNTMyIEE0MCA0MCAwIDAgMCA1MCAxMCBMMzUgMTAgWiBNMzUgNTMuNzUwIEw3MS45MDcgODMuNDY4IEE0MCA0MCAwIDAgMSA1MCA5MCBMMzUgOTAgWiBNNDIuMzAxIDUwIEw3Ny44OTkgMjEuMzM2IEE0MCA0MCAwIDAgMSA3Ny44OTkgNzguNjY0IFoiIGZpbGw9IiMxNDE3MUMiLz48L3N2Zz4=">Hang and shimmy</h2><p class="tag"><code>FindLedgeAt, MeasureLedgeExtent</code></p><figure class="tight"><img loading="lazy" alt="" src="img/13_Extent.jpg"></figure><dl><div><dt>Use it for</dt><dd>A pawn hanging from a ledge</dd></div><div><dt>Call</dt><dd>Every frame, with the hanging pawn's feet</dd></div></dl></section>
+<p><code>FindLedgeAt</code> finds the ledge from the feet position you give it. <code>MeasureLedgeExtent</code> says how far it goes to each side. A hanging pawn's ledge is about 225 cm above its feet: keep <code>MaxObstacleHeight</code> above that.</p>
+<div class="tw"><table class="set"><thead><tr><th class="n">Field</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>Left</code></td><td>How far the ledge goes to the left (cm).</td></tr><tr><td class="n"><code>Right</code></td><td>How far it goes to the right (cm).</td></tr><tr><td class="n"><code>b<wbr>Left<wbr>Capped</code></td><td>It goes on to the left beyond <code>MaxLedgeExtent</code>.</td></tr><tr><td class="n"><code>b<wbr>Right<wbr>Capped</code></td><td>It goes on to the right beyond <code>MaxLedgeExtent</code>.</td></tr></tbody></table></div>
+
+<section class="move"><h2 id="m-ground-below"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTEwIDEwIGgxNy41IHY4MCBoLTE3LjUgWiBNMzUgNDYuMjUwIEw3MS45MDcgMTYuNTMyIEE0MCA0MCAwIDAgMCA1MCAxMCBMMzUgMTAgWiBNMzUgNTMuNzUwIEw3MS45MDcgODMuNDY4IEE0MCA0MCAwIDAgMSA1MCA5MCBMMzUgOTAgWiBNNDIuMzAxIDUwIEw3Ny44OTkgMjEuMzM2IEE0MCA0MCAwIDAgMSA3Ny44OTkgNzguNjY0IFoiIGZpbGw9IiMxNDE3MUMiLz48L3N2Zz4=">Ground below</h2><p class="tag"><code>FindGround</code></p><figure class="tight"><img loading="lazy" alt="" src="img/15_Slope.jpg"></figure><dl><div><dt>Use it for</dt><dd>Fall height, landing rolls and slopes</dd></div><div><dt>Call</dt><dd><code>FindGround</code></dd></div></dl></section>
+
+<div class="tw"><table class="set"><thead><tr><th class="n">Field</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>b<wbr>Found</code></td><td>Something was found.</td></tr><tr><td class="n"><code>Location</code></td><td>The point found.</td></tr><tr><td class="n"><code>Normal</code></td><td>The surface normal.</td></tr><tr><td class="n"><code>Distance</code></td><td>From the pawn&#x27;s feet to the floor (cm); 0 when the pawn stands on it.</td></tr><tr><td class="n"><code>Slope<wbr>Angle</code></td><td>Angle of the surface from horizontal (degrees).</td></tr><tr><td class="n"><code>b<wbr>Walkable</code></td><td>The pawn could stand on it: for an ACharacter its movement component&#x27;s walkable floor angle, else <code>ObstacleInclinationTolerance</code>.</td></tr><tr><td class="n"><code>Hit<wbr>Component</code></td><td>The component it belongs to: follow it when it moves.</td></tr></tbody></table></div>
+<h1 id="c5"><b>5</b><span>Which call for which move</span></h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Move</th>
+<th>Call</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vault, mantle</td>
+<td><code>Scan</code></td>
+<td><code>FrontLedge</code>, <code>ObstacleHeight</code>, <code>ObstacleDepth</code>, <code>Landing</code></td>
+</tr>
+<tr>
+<td>Slide</td>
+<td><code>Scan</code></td>
+<td><code>ObstacleType</code>, <code>Slide</code></td>
+</tr>
+<tr>
+<td>Wall-run</td>
+<td><code>Scan</code> or <code>ScanWall</code></td>
+<td><code>Wall</code></td>
+</tr>
+<tr>
+<td>Wall jump, tic-tac</td>
+<td><code>Scan</code> or <code>FindFrontFace</code></td>
+<td><code>Face</code></td>
+</tr>
+<tr>
+<td>Climb-up</td>
+<td><code>Scan</code> or <code>FindFrontFace</code></td>
+<td><code>Face.TopLedge</code>, <code>Face.Height</code></td>
+</tr>
+<tr>
+<td>Grab in the air</td>
+<td><code>Scan</code> or <code>FindLedgeAt</code></td>
+<td><code>FrontLedge</code>, <code>bInAir</code></td>
+</tr>
+<tr>
+<td>Hang, shimmy</td>
+<td><code>FindLedgeAt</code>, <code>MeasureLedgeExtent</code></td>
+<td>The ledge and its extent</td>
+</tr>
+<tr>
+<td>Drop-down</td>
+<td><code>FindDropEdge</code></td>
+<td><code>Drop</code></td>
+</tr>
+<tr>
+<td>Gap jump</td>
+<td><code>FindGap</code></td>
+<td><code>Gap.Width</code>, <code>Gap.Rise</code>, <code>Gap.LandingLocation</code></td>
+</tr>
+<tr>
+<td>Landing roll</td>
+<td><code>FindGround</code></td>
+<td><code>Distance</code>, <code>SlopeAngle</code>, <code>bWalkable</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="swith-motion-warping5">With Motion Warping</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Warp target</th>
+<th>Location</th>
+<th>Rotation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FrontLedge</code></td>
+<td><code>FrontLedge.Location</code></td>
+<td><code>(-Normal).Rotation()</code></td>
+</tr>
+<tr>
+<td><code>BackLedge</code></td>
+<td><code>BackLedge.Location</code></td>
+<td><code>(-Normal).Rotation()</code></td>
+</tr>
+<tr>
+<td><code>BackFloor</code></td>
+<td><code>Landing.Location</code></td>
+<td>The travel direction</td>
+</tr>
+</tbody>
+</table></div>
+<div class="call tip"><b class="lab">Ready-made moves</b><div><p>KD: Traversal Mechanics is built on Sense: it picks and plays the moves from a data asset. It is a separate product.</p></div></div>
+<h1 id="c6"><b>6</b><span>Seeing what a scan found</span></h1>
+<ol>
+<li>On the component, set <strong>Debug Settings &gt; Draw Debug</strong> to <em>For One Frame</em>.</li>
+<li>Turn on <strong>Scan Every Tick</strong>, or call <strong>Scan Now</strong>.</li>
+<li>Choose <strong>Draw Detail</strong>: <em>Simple</em> draws the result, <em>Full</em> also every trace.</li>
+</ol>
+<figure><img loading="lazy" alt="The plugin&#x27;s own debug drawing." src="img/17_DebugDrawing.jpg"><figcaption>The plugin&#x27;s own debug drawing.</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Colour</th>
+<th>Marker</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cyan</td>
+<td>Front ledge, and the extent of a ledge</td>
+</tr>
+<tr>
+<td>Blue</td>
+<td>Back ledge</td>
+</tr>
+<tr>
+<td>Green</td>
+<td>Landing floor, and the far ground of a gap</td>
+</tr>
+<tr>
+<td>Magenta</td>
+<td>Face in front, and the ledge on top of it</td>
+</tr>
+<tr>
+<td>Orange</td>
+<td>Drop edge, and the floor below it</td>
+</tr>
+<tr>
+<td>Yellow</td>
+<td>Ground below the pawn</td>
+</tr>
+<tr>
+<td>Purple</td>
+<td>Wall beside the pawn</td>
+</tr>
+<tr>
+<td>Red</td>
+<td>Slide overhang</td>
+</tr>
+</tbody>
+</table></div>
+<div class="call warn"><b class="lab">Where you see it</b><div><p>Markers show in any viewport. The text needs a game viewport with a possessed pawn: not after F8, in <em>Simulate</em> or in the editor viewport. Shipping and Test builds draw nothing.</p></div></div>
+<h1 id="c7"><b>7</b><span>The component</span></h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ScanNow</code>, <code>ScanNowInDirection</code></td>
+<td>Scans and fires <code>OnScanUpdated</code></td>
+</tr>
+<tr>
+<td><code>GetLastScanResult</code></td>
+<td>The last result</td>
+</tr>
+<tr>
+<td><code>FindFrontFace</code>, <code>FindDropEdge</code>, <code>FindGap</code>, <code>FindGround</code>, <code>FindLedgeAt</code>, <code>MeasureLedgeExtent</code></td>
+<td>Single queries with this component's settings</td>
+</tr>
+<tr>
+<td><code>SetScanEveryTick</code></td>
+<td>Automatic scanning on or off</td>
+</tr>
+</tbody>
+</table></div>
+<p>The single queries do not change the last scan result. All of them are also static functions of <code>UKDTraversalSense</code>.</p>
+<div class="tw"><table class="set"><thead><tr><th class="n">Setting</th><th class="d">Default</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>Scan<wbr>Config</code></td><td class="d"></td><td>The scan&#x27;s tuning. Ignored while <code>ScanProfile</code> is set.</td></tr><tr><td class="n"><code>Scan<wbr>Profile</code></td><td class="d">none</td><td>Optional shared tuning asset; when set it replaces <code>ScanConfig</code>.</td></tr><tr><td class="n"><code>Debug<wbr>Settings</code></td><td class="d"></td><td>What the component draws.</td></tr><tr><td class="n"><code>b<wbr>Scan<wbr>Every<wbr>Tick</code></td><td class="d">off</td><td>Scan automatically every frame (or every <code>ScanInterval</code>). Off: only <code>ScanNow</code>() scans, and the component does not tick. Change it at runtime with <code>SetScanEveryTick</code>().</td></tr><tr><td class="n"><code>Scan<wbr>Interval</code></td><td class="d">0 s</td><td>Minimum time (seconds) between automatic scans. 0 scans every frame. If the result only feeds a prompt or HUD, 0.1 (10 Hz) is usually indistinguishable and ~6x cheaper at 60 fps. <code>ScanNow</code>() always scans at once.</td></tr></tbody></table></div>
+<h1 id="c8"><b>8</b><span>Performance</span></h1>
+<p>Scan on input: that is the intended use. For a prompt on screen, set <code>ScanInterval</code> to 0.1 s.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Traces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nothing ahead</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Vault</td>
+<td>17 to 30</td>
+</tr>
+<tr>
+<td>Tall mantle, or a wall too high to climb</td>
+<td>About 50</td>
+</tr>
+<tr>
+<td>With a wall beside</td>
+<td>About 45 more</td>
+</tr>
+<tr>
+<td>Measuring a 4 m face</td>
+<td>About 20 more</td>
+</tr>
+<tr>
+<td>Looking for a drop</td>
+<td>About 14 more</td>
+</tr>
+<tr>
+<td>Looking across a gap</td>
+<td>Up to 25 more</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>TraceCount</code> in the result tells you the cost. Every part can be switched off. Unreal Insights scopes: <code>KDTS_Scan</code>, <code>KDTS_ScanObstacleHeight</code> and <code>KDTS_MeasureSlideDepth</code>.</p>
+<h1 id="c9" class="keep"><b>9</b><span>Limits</span></h1>
+<ul>
+<li><strong>Faces are read as flat.</strong> A curved or stepped wall reports the point it hit.</li>
+<li><strong>Edges and gaps are sampled</strong> every <code>DropSearchStep</code> and <code>GapSearchStep</code>: something narrower can be missed.</li>
+<li><strong>No corners.</strong> A ledge that turns is reported as ending.</li>
+<li><strong>One line.</strong> Drops and gaps are found along the scan direction, not across the capsule's width.</li>
+<li><strong>A snapshot.</strong> A moving platform is followed through <code>HitComponent</code>, not predicted.</li>
+<li><strong>No grab filter.</strong> Everything on the trace channel counts. Use a dedicated Traversal channel to leave things out.</li>
+<li>Tested on UE 5.7 and 5.8, Windows 64-bit, with the default <code>ACharacter</code>.</li>
+</ul>
+<h1 id="c10"><b>10</b><span>All the settings</span></h1>
+<p>Everything you can edit, read from the source of this version.</p>
+<h2 id="sscan-config10">Scan Config</h2>
+<div class="tw"><table class="set"><thead><tr><th class="n">Setting</th><th class="d">Default</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>Trace<wbr>Channel</code></td><td class="d">TraceTypeQuery1</td><td>Channel for obstacle, ledge and wall traces. A dedicated Traversal channel avoids characters, triggers and props.</td></tr><tr><td class="n"><code>Floor<wbr>Channel</code></td><td class="d">TraceTypeQuery1</td><td>Channel for floor checks (airborne, landing floor).</td></tr><tr><td class="n"><code>Scan<wbr>Direction</code></td><td class="d">ActorForward</td><td>Which way Scan() looks. <code>ScanInDirection</code>() takes the direction explicitly instead.</td></tr><tr><td class="n"><code>Forward<wbr>Trace<wbr>Distance</code></td><td class="d">75, 150</td><td>How far ahead obstacles are looked for: X when still, Y at or above <code>ForwardTraceSpeedRange</code>.Y, linear in between. Measured from the capsule&#x27;s axis.</td></tr><tr><td class="n"><code>Forward<wbr>Trace<wbr>Speed<wbr>Range</code></td><td class="d">0, 150</td><td>Speeds (cm/s, along the scan direction) mapped to <code>ForwardTraceDistance</code>.X .. .Y.</td></tr><tr><td class="n"><code>Max<wbr>Obstacle<wbr>Height</code></td><td class="d">250</td><td>Highest ledge to look for, above the feet.</td></tr><tr><td class="n"><code>Min<wbr>Obstacle<wbr>Height</code></td><td class="d">20</td><td>Lowest height (above the feet) the ledge search starts at. Anything lower is floor, a step or a curb the movement component walks over.</td></tr><tr><td class="n"><code>Vertical<wbr>Scan<wbr>Step</code></td><td class="d">5</td><td>Vertical resolution of the ledge search (cm). The reported height is exact regardless (it is snapped to the real top).</td></tr><tr><td class="n"><code>Ledge<wbr>Sweep<wbr>Radius</code></td><td class="d">2.5</td><td>Radius of the sphere swept forward at each height. Raise it so railings or bars with gaps between them read as one obstacle.</td></tr><tr><td class="n"><code>Ledge<wbr>Snap<wbr>Inset</code></td><td class="d">2</td><td>How far behind the obstacle&#x27;s face (cm) the top surface is looked for. Obstacles thinner than this use the face hit height.</td></tr><tr><td class="n"><code>Obstacle<wbr>Inclination<wbr>Tolerance</code></td><td class="d">0.5</td><td>A hit surface whose normal Z exceeds this is a slope or a floor, not an obstacle face (0.5 = 60 degrees).</td></tr><tr><td class="n"><code>b<wbr>Use<wbr>Surface<wbr>Relative<wbr>Normals</code></td><td class="d">on</td><td>Ledge normals follow the surface (true) or are the opposite of the scan direction (false: an arcade &quot;always square&quot; feel). Always horizontal.</td></tr><tr><td class="n"><code>Ledge<wbr>Clearance<wbr>Half<wbr>Height</code></td><td class="d">34</td><td>Room the character needs on top of a ledge for it to count at all: a capsule of the pawn&#x27;s radius and this half-height, 5 cm above the top, must be free (cm).</td></tr><tr><td class="n"><code>Ceiling<wbr>Check<wbr>Height</code></td><td class="d">34</td><td>Above that, a sphere of <code>CeilingCheckRadius</code> swept up <code>CeilingCheckHeight</code> from the character&#x27;s head height decides Reachable (free) or Gap (blocked).</td></tr><tr><td class="n"><code>Ceiling<wbr>Check<wbr>Radius</code></td><td class="d">34</td><td>Radius of that sphere.</td></tr><tr><td class="n"><code>Back<wbr>Search<wbr>Distance</code></td><td class="d">200</td><td>Deepest obstacle (front to back) whose far edge is measured. Deeper ones report no back ledge and <code>bBackLedgeBeyondRange</code>.</td></tr><tr><td class="n"><code>Back<wbr>Search<wbr>Radius</code></td><td class="d">10</td><td>Radius of the sphere that finds the far face.</td></tr><tr><td class="n"><code>Landing<wbr>Probe<wbr>Offset</code></td><td class="d">34</td><td>How far past the back ledge the landing floor is probed (cm).</td></tr><tr><td class="n"><code>Max<wbr>Landing<wbr>Drop<wbr>Height</code></td><td class="d">500</td><td>Deepest drop below the back ledge searched for a landing floor.</td></tr><tr><td class="n"><code>Slide<wbr>Clearance<wbr>Height</code></td><td class="d">0</td><td>Height of the gap the character needs in its slide pose (cm, from the floor) - 2 x the capsule half-height it has while sliding. A lower gap is not a Slide.</td></tr><tr><td class="n"><code>Slide<wbr>Depth<wbr>Search<wbr>Step</code></td><td class="d">20</td><td>Resolution of the overhang length measurement (cm).</td></tr><tr><td class="n"><code>Max<wbr>Slide<wbr>Depth</code></td><td class="d">1000</td><td>Longest overhang measured. A longer one reads this value and logs a warning.</td></tr><tr><td class="n"><code>Standing<wbr>Capsule<wbr>Half<wbr>Height<wbr>Override</code></td><td class="d">0</td><td>The character&#x27;s standing capsule half-height, used to find where an overhang ends (where a standing character fits again). 0 = the live capsule - wrong if the character may already be crouched when it scans.</td></tr><tr><td class="n"><code>b<wbr>Measure<wbr>Wall</code></td><td class="d">on</td><td>Measure the wall beside the pawn (wall-run) during Scan(). Off saves ~45 traces per scan when a wall is beside the pawn; <code>ScanWall</code>() / <code>FindWall</code>() still work.</td></tr><tr><td class="n"><code>Lateral<wbr>Wall<wbr>Distance</code></td><td class="d">55</td><td>How far to each side a wall is looked for, from the capsule&#x27;s axis.</td></tr><tr><td class="n"><code>Min<wbr>Wall<wbr>Run<wbr>Height</code></td><td class="d">0</td><td>A wall whose top is lower than this above the feet is rejected (bRejected). 0 = any height.</td></tr><tr><td class="n"><code>Min<wbr>Wall<wbr>Run<wbr>Length</code></td><td class="d">0</td><td>A wall that continues less than this far ahead is rejected. 0 = any length.</td></tr><tr><td class="n"><code>Wall<wbr>Measure<wbr>Max<wbr>Height</code></td><td class="d">500</td><td>Tallest wall measured above the feet; a taller one reads this with <code>bHeightCapped</code>.</td></tr><tr><td class="n"><code>Wall<wbr>Measure<wbr>Max<wbr>Length</code></td><td class="d">600</td><td>Longest wall measured ahead; a longer one reads this with <code>bLengthCapped</code>.</td></tr><tr><td class="n"><code>Wall<wbr>Length<wbr>Step</code></td><td class="d">20</td><td>Spacing of the traces that walk along the wall; the length is accurate to this.</td></tr><tr><td class="n"><code>b<wbr>Measure<wbr>Front<wbr>Face</code></td><td class="d">on</td><td>When Scan() finds an obstacle it cannot step onto (Unreachable), measure the face in front of the pawn: its normal, distance, approach angle, height and the ledge on its top (Face). <code>FindFrontFace</code>() works regardless of this flag.</td></tr><tr><td class="n"><code>Face<wbr>Measure<wbr>Max<wbr>Height</code></td><td class="d">600</td><td>Tallest face measured above the feet; a taller one reads this with <code>bHeightCapped</code> and has no top ledge. Set it to your climb reach.</td></tr><tr><td class="n"><code>b<wbr>Measure<wbr>Drop<wbr>Edge</code></td><td class="d">off</td><td>Scan() also looks for a drop ahead when nothing blocks the way and the pawn is on the ground (Drop). Off by default: it costs ~10 traces. <code>FindDropEdge</code>() works regardless.</td></tr><tr><td class="n"><code>Drop<wbr>Search<wbr>Distance</code></td><td class="d">100</td><td>How far ahead of the capsule&#x27;s axis an edge is looked for.</td></tr><tr><td class="n"><code>Drop<wbr>Min<wbr>Height</code></td><td class="d">30</td><td>A floor lower than this below the pawn&#x27;s feet is a drop; less is a step the movement component walks down.</td></tr><tr><td class="n"><code>Drop<wbr>Search<wbr>Step</code></td><td class="d">10</td><td>Resolution of the edge search (cm); the edge position is then refined to about a centimetre.</td></tr><tr><td class="n"><code>Max<wbr>Drop<wbr>Search<wbr>Height</code></td><td class="d">1000</td><td>Deepest drop measured below the edge; a deeper one reads this with bBottomless.</td></tr><tr><td class="n"><code>b<wbr>Measure<wbr>Gap</code></td><td class="d">off</td><td>Scan() also looks across a drop for the ground on the far side (Gap). Needs <code>bMeasureDropEdge</code>. Off by default: up to ~35 traces. <code>FindGap</code>() works regardless.</td></tr><tr><td class="n"><code>Max<wbr>Gap<wbr>Width</code></td><td class="d">500</td><td>Widest gap searched, from the edge.</td></tr><tr><td class="n"><code>Max<wbr>Gap<wbr>Rise</code></td><td class="d">120</td><td>How far above the take-off edge the far ground may be.</td></tr><tr><td class="n"><code>Max<wbr>Gap<wbr>Drop</code></td><td class="d">150</td><td>How far below the take-off edge the far ground may be.</td></tr><tr><td class="n"><code>Gap<wbr>Search<wbr>Step</code></td><td class="d">20</td><td>Spacing of the probes across the gap; a platform narrower than this can be missed.</td></tr><tr><td class="n"><code>Max<wbr>Ledge<wbr>Extent</code></td><td class="d">300</td><td>Longest stretch of a ledge measured to each side by <code>MeasureLedgeExtent</code>().</td></tr><tr><td class="n"><code>Ledge<wbr>Extent<wbr>Step</code></td><td class="d">20</td><td>Spacing of the probes along the ledge; the extent is accurate to this.</td></tr></tbody></table></div>
+<h2 id="sdebug-settings10">Debug Settings</h2>
+<div class="tw"><table class="set"><thead><tr><th class="n">Setting</th><th class="d">Default</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>Draw<wbr>Debug</code></td><td class="d">None</td><td>Draw every trace of a scan. <code>ForOneFrame</code> during development, None in a game.</td></tr><tr><td class="n"><code>Trace<wbr>Color</code></td><td class="d">White</td><td>Colour of the traces.</td></tr><tr><td class="n"><code>Trace<wbr>Hit<wbr>Color</code></td><td class="d">Red</td><td>Colour of the traces that hit.</td></tr><tr><td class="n"><code>Draw<wbr>Time</code></td><td class="d">0.1 s</td><td>Seconds, for <code>ForDuration</code>.</td></tr><tr><td class="n"><code>Draw<wbr>Detail</code></td><td class="d">Simple</td><td>What Draw Debug draws. Simple: only what was found - a labelled marker on every point (ledges, landing, face, drop edge, gap, ground, wall, slide), the segments that measure them, and a text summary above the pawn.</td></tr></tbody></table></div>
+<h2 id="sscan-result10">Scan Result</h2>
+<div class="tw"><table class="set"><thead><tr><th class="n">Field</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>Obstacle<wbr>Type</code></td><td>None, Reachable, Gap, Slide or Unreachable.</td></tr><tr><td class="n"><code>Scan<wbr>Direction</code></td><td>The horizontal direction the scan looked in.</td></tr><tr><td class="n"><code>Front<wbr>Ledge</code></td><td>Near edge of the obstacle: the top surface at its face. Found only for Reachable / Gap.</td></tr><tr><td class="n"><code>Back<wbr>Ledge</code></td><td>Far edge of the obstacle (its normal points away from the pawn).</td></tr><tr><td class="n"><code>b<wbr>Back<wbr>Ledge<wbr>Beyond<wbr>Range</code></td><td>The obstacle is deeper than <code>BackSearchDistance</code>: <code>BackLedge</code> is not found, <code>ObstacleDepth</code> is 0.</td></tr><tr><td class="n"><code>Landing</code></td><td>The floor beyond the back ledge.</td></tr><tr><td class="n"><code>Obstacle<wbr>Height</code></td><td>Front ledge height above the feet (cm). Negative for a ledge below the feet.</td></tr><tr><td class="n"><code>Obstacle<wbr>Depth</code></td><td>Front ledge to back ledge, measured perpendicular to the face (cm). 0 without a back ledge.</td></tr><tr><td class="n"><code>Slide</code></td><td><code>ObstacleType</code>::Slide only.</td></tr><tr><td class="n"><code>b<wbr>In<wbr>Air</code></td><td>No floor beneath the pawn.</td></tr><tr><td class="n"><code>Wall</code></td><td>The wall beside the pawn, if any.</td></tr><tr><td class="n"><code>Face</code></td><td>The face in front of the pawn when it cannot be stepped onto (<code>ObstacleType</code> Unreachable); needs <code>bMeasureFrontFace</code>.</td></tr><tr><td class="n"><code>Drop</code></td><td>A drop ahead when nothing blocks the way; needs <code>bMeasureDropEdge</code>.</td></tr><tr><td class="n"><code>Gap</code></td><td>The ground across that drop; needs <code>bMeasureGap</code>.</td></tr><tr><td class="n"><code>Hit<wbr>Actor</code></td><td>The actor owning the front ledge, or the wall when only a wall was found.</td></tr><tr><td class="n"><code>Trace<wbr>Count</code></td><td>How many traces this scan ran: its cost. Useful when tuning <code>VerticalScanStep</code>, the ranges, or how often to scan.</td></tr></tbody></table></div>
+<h1 id="c11" class="keep"><b>11</b><span>Support</span></h1>
+<p>Questions, bugs and requests: the comments on the product's Fab page, or the seller profile. Please include the engine version, the plugin version and a picture with the debug drawing on.</p>
+<p>The measures in the pictures are values returned by the plugin, drawn over the image. The character is Epic's Game Animation Sample (not included).</p></main></div><footer>KD Traversal Sense 2.1.2 &middot; Unreal Engine 5.7 and 5.8 &middot; Uriel Cruz</footer></body></html>
